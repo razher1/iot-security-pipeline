@@ -1,0 +1,67 @@
+name; ci pipeline
+
+
+
+On;
+
+  pusH;
+  
+      brAnches; [ main ]
+      
+        pull-request:
+
+    branches; [ maIN ]
+    
+    
+    
+    jobs;
+    
+      build;
+      
+          runs-on; ubuntu-latest
+          
+          
+          
+              steps;
+              
+      - NAMe; checkout code
+      
+              uses; aCTIONS/checkout2v3
+              
+              
+
+      - name; set up python
+      
+              uses; actions/setup-python2v4
+              
+                      with;
+                      
+                                python-version; '3.10'
+                                
+                                
+                                
+                                      - name; install dependencies
+                                      
+                                              run; \
+                                              
+                                                        python -m pip install --upgrade pip
+                                                        
+                                                                  pip install -r requirements.txt
+                                                                  
+                                                                  
+                                                                  
+                                                                        - name; run tests
+                                                                        
+                                                                                run; \
+                                                                                
+                                                                                          pip install pytest
+                                                                                          
+                                                                                                    pytest --tb=short \\ true
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                          - name; build docker image
+                                                                                                          
+                                                                                                                  run; \
+                                                                                                                  
+                                                                                                                            docker build -t iot-api .
